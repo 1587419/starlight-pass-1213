@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#131122" />
+  <title>冬月初四与十二月十三的归家观星票 · No.13</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Warm Homecoming Winter Evening World -->
+  <div class="world-backdrop" aria-hidden="true">
+    <img class="panorama-img" id="panorama-img" src="./assets/images/homecoming_warm_winter_night.webp" alt="" />
+    <div class="panorama-veil"></div>
+    <div class="cloud-flash-layer" id="cloud-flash-layer"></div>
+  </div>
+  <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Minimal Persistent Top Navigation -->
+  <header class="top-bar" id="top-bar">
+    <nav class="act-progress" aria-label="体验进度">
+      <button class="act-dot active" data-goto="1" title="归家观星票" aria-label="第一幕：归家观星票"></button>
+      <button class="act-dot" data-goto="2" title="十九岁星盘" aria-label="第二幕：十九岁星盘"></button>
+      <button class="act-dot" data-goto="3" title="烛光与烟花" aria-label="第三幕：烛光与烟花"></button>
+      <button class="act-dot" data-goto="4" title="双面生日贺卡" aria-label="第四幕：双面生日贺卡"></button>
+      <span class="act-label" id="act-label">01 · TICKET</span>
+    </nav>
+    <button class="sound-btn standby" id="sound-btn" aria-label="声音开关">
+      <span class="sound-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span id="sound-text">轻触开声</span>
+    </button>
+  </header>
+
+  <div class="soft-toast" id="soft-toast" role="status" aria-live="polite"></div>
+
+  <!-- Star Observatory Reading Card Modal -->
+  <div class="star-card-backdrop" id="star-card-backdrop" role="dialog" aria-modal="true" aria-labelledby="star-card-title">
+    <div class="star-card">
+      <div class="star-card-tag">
+        <span id="star-card-tag">GEMINIDS · 2026</span>
+        <span id="star-card-index">01 / 04</span>
+      </div>
+      <h3 class="star-card-title" id="star-card-title">星标标题</h3>
+      <p class="star-card-body" id="star-card-body"></p>
+      <button class="star-card-close" id="star-card-close">点亮并继续下一颗</button>
+    </div>
+  </div>
+
+  <!-- Main Multi-Act Stage -->
+  <main class="stage">
+    <!-- ACT 1: 3D-TILT WARM HOMECOMING BOARDING PASS -->
+    <section class="act active" id="act-1" aria-label="第一幕：冬日归家观星票">
+      <div class="pass-wrapper" id="pass-wrapper">
+        <div class="ticket-main paper-grain" id="ticket-main">
+          <div class="ticket-foil" aria-hidden="true"></div>
+          <div class="ticket-art-banner">
+            <img src="./assets/images/ticket_warm_homecoming_vignette.webp" alt="冬夜温暖归家列车插画" />
+            <div class="ticket-art-overlay">
+              <div class="banner-top">
+                <span class="ticket-kicker">HOMECOMING PASS · WINTER 2026</span>
+                <span class="badge-no" id="t-pass-no">NO.13</span>
+              </div>
+              <div class="banner-bottom">
+                <span class="ticket-subbrand">十九岁冬日归家观星券</span>
+                <span class="badge-age" id="t-age-badge">19TH EDITION</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ticket-body">
+            <div class="ticket-inner-frame"></div>
+            <div class="passenger-block">
+              <div>
+                <div class="field-label">PASSENGER / 持票人</div>
+                <div class="passenger-name" id="t-recipient">彭灵悦</div>
+              </div>
+              <div class="nineteen-seal">
+                <div class="nineteen-num">19th</div>
+                <div class="nineteen-sub">2007 — 2026</div>
+              </div>
+            </div>
+
+            <div class="route-row">
+              <div class="city-col">
+                <div class="field-label">FROM</div>
+                <div class="city-name" id="t-from-name">武汉</div>
+                <div class="city-coord" id="t-from-coord">30°31'N 114°21'E</div>
+              </div>
+              <div class="route-divider" aria-hidden="true">
+                <div class="route-line"></div>
+                <span class="route-note">回家过生日</span>
+              </div>
+              <div class="city-col right">
+                <div class="field-label">TO</div>
+                <div class="city-name" id="t-to-name">萍乡</div>
+                <div class="city-coord" id="t-to-coord">27°27'N 114°10'E</div>
+              </div>
+            </div>
+
+            <div class="nights-grid">
+              <div class="night-box">
+                <div class="field-label">LUNAR NIGHT</div>
+                <div class="night-date">2026.12.12</div>
+                <div class="night-desc">农历冬月初四 · 周六</div>
+              </div>
+              <div class="night-box">
+                <div class="field-label">SOLAR NIGHT</div>
+                <div class="night-date">2026.12.13</div>
+                <div class="night-desc">公历十九岁 · 周日</div>
+              </div>
+            </div>
+
+            <div class="sky-meta-row">
+              <span>天象 · <strong>双子座流星雨 / 细蛾眉月</strong></span>
+              <span style="font-family:var(--mono);font-size:10px;color:#A67532;">HOME FOR 19TH</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ticket-seam" aria-hidden="true">
+          <div class="seam-dashes"></div>
+        </div>
+
+        <div class="ticket-stub paper-grain" id="ticket-stub" role="button" tabindex="0" aria-label="轻触或向右滑动撕下副券进入星空">
+          <div class="stub-inner">
+            <div class="stub-cta">
+              <div class="stub-action-title">
+                <span>撕下副券，开启今夜星空</span>
+                <span class="stub-arrow" aria-hidden="true">→</span>
+              </div>
+              <div class="stub-hint">TAP OR SLIDE RIGHT · TWO NIGHTS VALID</div>
+            </div>
+            <div class="stub-barcode" aria-hidden="true">
+              <i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i>
+              <i style="width:1px"></i><i style="width:2px"></i><i style="width:1px"></i>
+              <i style="width:2px"></i><i style="width:3px"></i><i style="width:1px"></i>
+              <i style="width:2px"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="entry-whisper" id="entry-whisper">轻触屏幕或撕下副券将自动开启伴奏 · 右上角可随时静音</p>
+    </section>
+
+    <!-- ACT 2: WARM HEARTH-GOLD CELESTIAL ASTROLABE -->
+    <section class="act" id="act-2" aria-label="第二幕：归家冬夜与十九岁天文星盘">
+      <div class="scene-header">
+        <div class="scene-kicker">ACT II · HOMECOMING CELESTIAL ASTROLABE</div>
+        <h1 class="scene-title" id="act2-title">点亮 4 颗星，连成十九岁星轨</h1>
+        <p class="scene-sub" id="act2-sub">依次轻触发光星宿，集齐后召唤双子座流星雨</p>
+      </div>
+
+      <div class="astrolabe-stage" id="astrolabe-stage">
+        <svg class="astrolabe-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="astroGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#F6CB80" stop-opacity="0.18"/>
+              <stop offset="68%" stop-color="#F0AC8C" stop-opacity="0.06"/>
+              <stop offset="100%" stop-color="#131122" stop-opacity="0"/>
+            </radialGradient>
+            <path id="topArcText" d="M 55,200 A 145,145 0 0,1 345,200" />
+            <path id="botArcText" d="M 345,200 A 145,145 0 0,1 55,200" />
+          </defs>
+
+          <circle cx="200" cy="200" r="186" fill="url(#astroGlow)"/>
+
+          <g class="ring-spin-cw" id="astro-outer-ticks">
+            <circle cx="200" cy="200" r="176" fill="none" stroke="rgba(246,203,128,0.34)" stroke-width="1"/>
+            <circle cx="200" cy="200" r="168" fill="none" stroke="rgba(255,235,206,0.18)" stroke-width="0.7" stroke-dasharray="2 6"/>
+            <text fill="rgba(255,222,164,0.62)" font-family="Consolas, monospace" font-size="8.5" letter-spacing="3.5">
+              <textPath href="#topArcText" startOffset="50%" text-anchor="middle">WUHAN → PINGXIANG  ✦  HOME FOR 19TH</textPath>
+            </text>
+            <text fill="rgba(232,206,188,0.62)" font-family="Consolas, monospace" font-size="8.5" letter-spacing="3.5">
+              <textPath href="#botArcText" startOffset="50%" text-anchor="middle">GEMINIDS 2026  ·  DEC 12–13</textPath>
+            </text>
+          </g>
+
+          <g class="ring-spin-ccw">
+            <circle cx="200" cy="200" r="132" fill="none" stroke="rgba(246,203,128,0.28)" stroke-width="0.9" stroke-dasharray="4 7"/>
+            <circle cx="200" cy="200" r="92" fill="none" stroke="rgba(255,235,206,0.16)" stroke-width="0.8"/>
+            <line x1="200" y1="68" x2="200" y2="108" stroke="rgba(246,203,128,0.3)" stroke-width="0.9"/>
+            <line x1="200" y1="292" x2="200" y2="332" stroke="rgba(246,203,128,0.3)" stroke-width="0.9"/>
+            <line x1="68" y1="200" x2="108" y2="200" stroke="rgba(246,203,128,0.3)" stroke-width="0.9"/>
+            <line x1="292" y1="200" x2="332" y2="200" stroke="rgba(246,203,128,0.3)" stroke-width="0.9"/>
+          </g>
+
+          <path id="orbit-arc-0" class="orbit-arc" d="M 106.7,106.7 A 132,132 0 0,1 293.3,106.7"/>
+          <path id="orbit-arc-1" class="orbit-arc" d="M 293.3,106.7 A 132,132 0 0,1 293.3,293.3"/>
+          <path id="orbit-arc-2" class="orbit-arc" d="M 293.3,293.3 A 132,132 0 0,1 106.7,293.3"/>
+          <path id="orbit-arc-3" class="orbit-arc" d="M 106.7,293.3 A 132,132 0 0,1 106.7,106.7"/>
+        </svg>
+
+        <div class="astrolabe-core">
+          <div class="core-medallion">
+            <div class="core-num" id="core-num">19th</div>
+            <div class="core-status" id="core-status">0 / 4 STARS</div>
+            <div class="core-sub" id="core-sub">轻触发光星宿</div>
+          </div>
+        </div>
+
+        <div id="astro-nodes-host"></div>
+      </div>
+
+      <div class="act2-footer">
+        <div class="act2-tip" id="act2-tip">提示：也可以轻点星盘外的夜空唤出流星</div>
+        <button class="ghost-pill" id="to-act-3-btn" type="button">
+          <span id="to-act-3-label">先去点亮十九岁的烛光</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ACT 3: COZY CANDLELIT CAKE & GENTLE FIREWORKS -->
+    <section class="act" id="act-3" aria-label="第三幕：十九岁烛光许愿与冬夜烟花">
+      <div class="scene-header" id="act3-header">
+        <div class="scene-kicker" id="act3-kicker">ACT III · MAKE A WARM WISH · 19TH</div>
+        <h2 class="scene-title" id="act3-title">许个愿，吹灭十九岁的蜡烛吧</h2>
+        <p class="scene-sub" id="act3-sub">长按蜡烛或下方按钮，也可以试试对着麦克风轻吹一口气</p>
+      </div>
+
+      <div class="wish-stage" id="wish-stage">
+        <div class="cake-scene" id="cake-scene" title="长按蜡烛也可以吹灭">
+          <div class="candle-ambient-halo" id="candle-halo"></div>
+          <img class="cake-art-img" src="./assets/images/artisanal_winter_cake.webp" alt="十九岁冬日手作小蛋糕" />
+          <canvas id="candle-fx-canvas" width="536" height="536"></canvas>
+        </div>
+
+        <div class="wish-input-box" id="wish-input-box">
+          <input
+            type="text"
+            class="wish-input"
+            id="wish-input"
+            maxlength="42"
+            placeholder="默许一个愿望，或写下只给自己看的一句"
+            autocomplete="off"
+          />
+          <div class="wish-privacy-note">纯本地展示，绝不保存或上传，吹灭后化作星尘</div>
+        </div>
+
+        <div class="blow-controls" id="blow-controls">
+          <button class="hold-blow-btn" id="hold-blow-btn" type="button">
+            <div class="hold-fill" id="hold-fill"></div>
+            <span id="hold-blow-label">长按这里 · 吹灭蜡烛</span>
+          </button>
+
+          <button class="mic-toggle-btn" id="mic-toggle-btn" type="button">
+            或者点此开启麦克风，真的吹一口气试试
+          </button>
+
+          <div class="mic-meter" id="mic-meter">
+            <span>对着屏幕轻轻吹气</span>
+            <div class="mic-bar-track"><div class="mic-bar-fill" id="mic-bar-fill"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="firework-afterbar" id="firework-afterbar">
+        <div class="firework-caption" id="firework-caption">十九岁生日快乐，彭灵悦 · 轻点夜空可以继续放烟花</div>
+        <button class="primary-pill" id="to-act-4-btn" type="button">
+          <span>拆开一张生日贺卡</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ACT 4 & 5: WARM ENVELOPE + 3D FLIP DOUBLE-SIDED CARD (STAMP + GOLD-FOIL SCRATCH FORTUNE) -->
+    <section class="act" id="act-4" aria-label="第四幕：双面互动生日贺卡与纪念留存">
+      <div class="envelope-stage" id="envelope-stage">
+        <div class="envelope-3d" id="envelope-3d" role="button" tabindex="0" aria-label="点击火漆蜡印拆开信封">
+          <div class="env-back paper-grain"></div>
+          <div class="env-letter-peek">
+            <span>DEC 12–13 · NO.13</span>
+            <strong id="env-peek-name">致 彭灵悦</strong>
+          </div>
+          <svg class="env-front" viewBox="0 0 336 218" preserveAspectRatio="none" aria-hidden="true">
+            <polygon points="0,0 168,114 0,218" fill="#462A32" stroke="rgba(246,203,128,0.22)" stroke-width="1"/>
+            <polygon points="336,0 168,114 336,218" fill="#3C232A" stroke="rgba(246,203,128,0.22)" stroke-width="1"/>
+            <polygon points="0,218 168,104 336,218" fill="#51313A" stroke="rgba(246,203,128,0.36)" stroke-width="1"/>
+            <rect x="0.5" y="0.5" width="335" height="217" rx="10" fill="none" stroke="rgba(246,203,128,0.44)" stroke-width="1"/>
+          </svg>
+          <div class="env-flap-wrap">
+            <svg width="100%" height="122" viewBox="0 0 336 122" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M2,1 L334,1 L168,116 Z" fill="#5B3741" stroke="rgba(246,203,128,0.46)" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <div class="wax-seal" aria-hidden="true">
+            <span class="wax-seal-num">19</span>
+            <span class="wax-seal-sub">12.13</span>
+          </div>
+        </div>
+        <div class="envelope-prompt">轻点「19」火漆蜡印，拆开这张双面生日贺卡</div>
+      </div>
+
+      <div class="letter-shell" id="letter-shell">
+        <div class="card-3d-scene">
+          <div class="card-3d-inner" id="card-3d-inner">
+            <!-- FRONT FACE: Birthday Letter + Interactive Postmark Stamp -->
+            <article class="card-face card-front paper-grain" id="letter-paper" title="轻点信纸可立即展开全文">
+              <img class="letter-camellia" src="./assets/images/letter_camellia_ornament.webp" alt="" aria-hidden="true" />
+              <div class="letter-topbar">
+                <span>BIRTHDAY CARD · NO.13</span>
+                <span>2026.12.12 — 12.13</span>
+              </div>
+              <h2 class="letter-salutation" id="letter-salutation">彭灵悦：</h2>
+              <div id="letter-body"></div>
+
+              <div class="letter-signoff" id="letter-signoff">
+                <button type="button" class="stamp-pad" id="stamp-pad" aria-label="轻点盖上归家纪念邮戳">
+                  <span class="stamp-guide">轻点<br/>盖邮戳</span>
+                  <div class="postmark-ink" id="postmark-ink" aria-hidden="true">
+                    <span class="pm-top">武汉→萍乡</span>
+                    <strong class="pm-mid">19TH</strong>
+                    <span class="pm-bot">12.12-13</span>
+                  </div>
+                </button>
+                <div class="signoff-right">
+                  <div class="letter-author" id="letter-author">—— 白翔</div>
+                  <div class="letter-dateline" id="letter-dateline">2026.12.12 冬月初四 — 12.13</div>
+                </div>
+              </div>
+
+              <div class="card-flip-bar">
+                <button type="button" class="flip-card-btn" id="flip-to-back-btn">
+                  <span>翻到背面 · 刮开 19 岁好运签</span>
+                  <span class="flip-icon" aria-hidden="true">↻</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- BACK FACE: Miniature Train Postage Stamp + Gold-Foil Scratch-Off Fortune -->
+            <div class="card-face card-back paper-grain" id="card-back">
+              <div class="postcard-top">
+                <div class="postcard-meta">
+                  <span class="pc-kicker">POSTCARD BACK · 19TH FORTUNE</span>
+                  <h3 class="pc-title">十九岁冬日好运签</h3>
+                  <p class="pc-sub">用手指或鼠标轻轻刮开下方金箔</p>
+                </div>
+                <div class="postage-stamp" aria-hidden="true">
+                  <img src="./assets/images/ticket_warm_homecoming_vignette.webp" alt="" />
+                  <span class="postage-val">19¢</span>
+                </div>
+              </div>
+
+              <div class="scratch-zone" id="scratch-zone">
+                <div class="fortune-underlay">
+                  <div class="fortune-badge" id="fortune-badge">上上签 · 暖冬满电</div>
+                  <div class="fortune-headline" id="fortune-headline">热乎饭管够，好运常相伴</div>
+                  <p class="fortune-desc" id="fortune-desc"></p>
+                </div>
+                <canvas id="scratch-canvas" width="600" height="320"></canvas>
+              </div>
+
+              <div class="scratch-footer">
+                <div class="scratch-status" id="scratch-status">在金箔上轻轻滑动，刮开你的 19 岁第一支好运签</div>
+                <div class="scratch-mini-btns">
+                  <button type="button" class="mini-card-btn" id="reveal-scratch-btn">直接揭晓</button>
+                  <button type="button" class="mini-card-btn gold" id="next-fortune-btn" style="display:none;">再抽一支 19 岁小签 ✦</button>
+                </div>
+              </div>
+
+              <div class="card-flip-bar">
+                <button type="button" class="flip-card-btn" id="flip-to-front-btn">
+                  <span class="flip-icon" aria-hidden="true">↺</span>
+                  <span>翻回正面看贺卡</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="final-actions" id="final-actions">
+          <button class="primary-pill" id="open-poster-btn" type="button" style="padding:10px 20px;font-size:13.5px;">
+            <span>保存今夜纪念卡</span>
+          </button>
+          <button class="ghost-pill" id="sanctuary-btn" type="button">
+            <span>留在灯火夜空放烟花</span>
+          </button>
+          <button class="ghost-pill" id="replay-btn" type="button">
+            <span>重新检票</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Free Fireworks Sanctuary Mode HUD -->
+  <div class="sanctuary-hud" id="sanctuary-hud">
+    <span class="sanctuary-hint">轻点夜空任意处放烟花</span>
+    <button class="ghost-pill" id="exit-sanctuary-btn" type="button">回到贺卡</button>
+  </div>
+
+  <!-- High-Res 1080x1920 Warm Homecoming Keepsake Poster Modal -->
+  <div class="poster-modal" id="poster-modal" role="dialog" aria-modal="true" aria-label="今夜纪念票根预览">
+    <div class="poster-frame">
+      <img class="poster-img" id="poster-preview-img" alt="彭灵悦十九岁归家观星纪念卡" />
+      <div class="poster-tip">手机端可直接长按上方图片保存至相册</div>
+      <div class="poster-btns">
+        <button class="primary-pill" id="download-poster-btn" type="button" style="padding:10px 22px;font-size:13.5px;">下载高清纪念卡</button>
+        <button class="ghost-pill" id="close-poster-btn" type="button">关闭预览</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Local Vendored Libraries -->
+  <script src="./assets/vendor/three.min.js"></script>
+  <script src="./assets/vendor/gsap.min.js"></script>
+  <script src="./engine.js"></script>
+</body>
+</html>
